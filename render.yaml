@@ -1,0 +1,12 @@
+services:
+- type: web
+  name: playwright-mcp
+  env: node
+  plan: free
+  buildCommand: |
+    npm install -g pnpm
+    pnpm install
+    npx playwright install --with-deps
+  startCommand: npx @playwright/mcp --port $PORT
+  autoDeploy: true
+
