@@ -6,7 +6,17 @@ services:
   buildCommand: |
     npm install -g pnpm
     pnpm install
-    npx playwright install --with-deps
-  startCommand: npx @playwright/mcp --port $PORT
+    npx playwright install --with-deps chromium
+  startCommand: node mcp-http-server.js
+  envVars:
+  - key: NODE_ENV
+    value: production
+  - key: PORT
+    fromService:
+      type: web
+      name: playwright-mcp
+      property: port
+  - key: MCP_TRANSPORT
+    value: http
+  healthCheckPath: /health
   autoDeploy: true
-
